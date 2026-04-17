@@ -1,0 +1,604 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --amber:#BA7517;--amber-light:#FAEEDA;--amber-mid:#EF9F27;
+    --teal:#0F6E56;--teal-light:#E1F5EE;--teal-mid:#1D9E75;
+    --ink:#2C2C2A;--ink2:#5F5E5A;--ink3:#888780;
+    --surface:var(--color-background-primary);--surface2:var(--color-background-secondary);
+    --border:var(--color-border-tertiary);--border2:var(--color-border-secondary);
+    --r:10px;--r2:14px;
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--color-background-tertiary);color:var(--color-text-primary);min-height:100vh}
+
+  .app{max-width:420px;margin:0 auto;padding-bottom:80px}
+
+  /* HEADER */
+  .header{background:var(--surface);border-bottom:0.5px solid var(--border);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+  .logo{display:flex;align-items:center;gap:9px}
+  .logo-mark{width:32px;height:32px;background:var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:center}
+  .logo-mark svg{width:18px;height:18px;fill:none;stroke:#FAEEDA;stroke-width:1.5}
+  .logo-text{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;letter-spacing:0.2px;color:var(--color-text-primary)}
+  .logo-sub{font-size:10px;color:var(--ink3);letter-spacing:0.8px;text-transform:uppercase;margin-top:-1px}
+  .header-right{font-size:11px;color:var(--ink3);text-align:right}
+
+  /* STEPS */
+  .steps{display:flex;align-items:center;padding:12px 16px;background:var(--surface);border-bottom:0.5px solid var(--border)}
+  .step{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ink3)}
+  .step.active{color:var(--teal-mid);font-weight:500}
+  .step.done{color:var(--ink3)}
+  .step-dot{width:18px;height:18px;border-radius:50%;background:var(--surface2);border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;flex-shrink:0}
+  .step.active .step-dot{background:var(--teal-mid);border-color:var(--teal-mid);color:#fff}
+  .step.done .step-dot{background:var(--teal);border-color:var(--teal);color:#fff}
+  .step-line{flex:1;height:0.5px;background:var(--border2);margin:0 4px}
+  .step-line.done{background:var(--teal)}
+
+  /* SECTION */
+  .section{padding:16px}
+  .section-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:500;margin-bottom:4px}
+  .section-sub{font-size:12px;color:var(--ink3);margin-bottom:14px}
+
+  /* BARBER CARDS */
+  .barber-grid{display:flex;flex-direction:column;gap:10px}
+  .barber-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:14px;cursor:pointer;transition:border-color .15s,transform .1s;display:flex;gap:12px;align-items:flex-start}
+  .barber-card:hover{border-color:var(--border2)}
+  .barber-card.selected{border:1.5px solid var(--teal-mid);background:var(--teal-light)}
+  .barber-card:active{transform:scale(0.99)}
+  .barber-avatar{width:54px;height:54px;border-radius:50%;background:var(--surface2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;border:0.5px solid var(--border)}
+  .barber-info{flex:1;min-width:0}
+  .barber-name{font-weight:500;font-size:14px;color:var(--color-text-primary)}
+  .barber-exp{font-size:11px;color:var(--ink3);margin-top:1px}
+  .barber-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+  .tag{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--surface2);border:0.5px solid var(--border);color:var(--ink2)}
+  .barber-rating{display:flex;align-items:center;gap:3px;font-size:11px;font-weight:500;margin-top:6px;color:var(--amber)}
+  .barber-rating span{color:var(--ink3);font-weight:400}
+  .barber-check{width:20px;height:20px;border-radius:50%;background:var(--teal-mid);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+  /* SERVICE CARDS */
+  .services-list{display:flex;flex-direction:column;gap:8px}
+  .service-item{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r);padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:border-color .15s}
+  .service-item:hover{border-color:var(--border2)}
+  .service-item.selected{border:1.5px solid var(--teal-mid);background:var(--teal-light)}
+  .service-icon{width:36px;height:36px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+  .service-info{flex:1;min-width:0}
+  .service-name{font-size:13px;font-weight:500}
+  .service-meta{font-size:11px;color:var(--ink3);margin-top:2px}
+  .service-price{font-size:14px;font-weight:500;color:var(--teal);text-align:right;min-width:55px}
+  .service-check{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .service-item.selected .service-check{background:var(--teal-mid);border-color:var(--teal-mid)}
+
+  /* SLOT PICKER */
+  .date-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+  .date-strip::-webkit-scrollbar{display:none}
+  .date-chip{min-width:50px;padding:7px 0;border-radius:var(--r);border:0.5px solid var(--border);background:var(--surface);text-align:center;cursor:pointer;flex-shrink:0}
+  .date-chip .d-day{font-size:11px;color:var(--ink3)}
+  .date-chip .d-num{font-size:16px;font-weight:500}
+  .date-chip.selected{background:var(--ink);border-color:var(--ink)}
+  .date-chip.selected .d-day,.date-chip.selected .d-num{color:#FAEEDA}
+  .slots-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+  .slot{padding:8px 0;border-radius:var(--r);border:0.5px solid var(--border);background:var(--surface);text-align:center;font-size:12px;cursor:pointer;transition:all .15s}
+  .slot:hover{border-color:var(--border2)}
+  .slot.selected{background:var(--ink);color:#FAEEDA;border-color:var(--ink)}
+  .slot.unavailable{opacity:0.4;cursor:not-allowed;background:var(--surface2)}
+  .slot-label{font-size:10px;color:var(--ink3);margin-top:2px}
+
+  /* PRICE PANEL */
+  .price-panel{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);padding:14px;margin-top:12px}
+  .price-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:4px 0}
+  .price-row.service{color:var(--ink2)}
+  .price-row.fee{color:var(--ink3);font-size:12px}
+  .price-divider{height:0.5px;background:var(--border);margin:8px 0}
+  .price-total{font-weight:500;font-size:15px;color:var(--color-text-primary)}
+  .price-total .amount{font-family:'Playfair Display',serif;font-size:18px;color:var(--teal)}
+  .duration-note{font-size:11px;color:var(--ink3);margin-top:8px;display:flex;align-items:center;gap:4px}
+
+  /* PAYMENT */
+  .payment-methods{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  .pay-opt{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r);padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:border-color .15s}
+  .pay-opt:hover{border-color:var(--border2)}
+  .pay-opt.selected{border:1.5px solid var(--teal-mid)}
+  .pay-icon{font-size:20px;width:32px;text-align:center}
+  .pay-name{font-size:13px;font-weight:500}
+  .pay-sub{font-size:11px;color:var(--ink3)}
+  .pay-radio{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--border2);margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .pay-opt.selected .pay-radio{background:var(--teal-mid);border-color:var(--teal-mid)}
+  .pay-radio-inner{width:6px;height:6px;border-radius:50%;background:#fff}
+
+  /* STICKY FOOTER */
+  .sticky-footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:420px;max-width:100%;padding:12px 16px;background:var(--surface);border-top:0.5px solid var(--border)}
+  .btn-primary{width:100%;padding:14px;border-radius:var(--r);background:var(--ink);color:#FAEEDA;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;border:none;cursor:pointer;letter-spacing:0.3px;transition:opacity .15s}
+  .btn-primary:hover{opacity:0.9}
+  .btn-primary:disabled{opacity:0.4;cursor:not-allowed}
+  .btn-secondary{width:100%;padding:12px;border-radius:var(--r);background:transparent;color:var(--color-text-primary);font-family:'DM Sans',sans-serif;font-size:13px;border:0.5px solid var(--border2);cursor:pointer;margin-top:8px;transition:background .15s}
+  .btn-secondary:hover{background:var(--surface2)}
+
+  /* CONFIRMATION */
+  .confirm-hero{text-align:center;padding:28px 16px 16px}
+  .confirm-icon{width:64px;height:64px;border-radius:50%;background:var(--teal-light);border:0.5px solid var(--teal-mid);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:28px}
+  .confirm-title{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:6px}
+  .confirm-sub{font-size:13px;color:var(--ink3);line-height:1.5}
+  .booking-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r2);margin:0 16px;padding:16px}
+  .booking-row{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;border-bottom:0.5px solid var(--border)}
+  .booking-row:last-child{border-bottom:none}
+  .booking-label{color:var(--ink3)}
+  .booking-value{font-weight:500;text-align:right}
+  .status-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:500}
+  .status-pending{background:#FAEEDA;color:#BA7517}
+  .status-accepted{background:var(--teal-light);color:var(--teal)}
+  .pulse{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+  .notify-box{margin:14px 16px;background:var(--amber-light);border:0.5px solid #FAC775;border-radius:var(--r);padding:12px 14px;font-size:12px;color:#633806}
+  .notify-box strong{font-weight:500;display:block;margin-bottom:2px}
+
+  /* EMPTY STATE */
+  .empty-slots{text-align:center;padding:20px;color:var(--ink3);font-size:13px;background:var(--surface2);border-radius:var(--r);border:0.5px solid var(--border)}
+
+  /* ALERTS */
+  .alert{border-radius:var(--r);padding:10px 12px;font-size:12px;margin-bottom:10px;display:flex;gap:8px;align-items:flex-start}
+  .alert-warn{background:#FAEEDA;color:#633806;border:0.5px solid #FAC775}
+  .alert-danger{background:#FCEBEB;color:#791F1F;border:0.5px solid #F7C1C1}
+
+  .fade-in{animation:fadeIn .2s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .hidden{display:none}
+
+  .summary-mini{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-top:0.5px solid var(--border);margin-top:6px}
+  .summary-mini-label{font-size:11px;color:var(--ink3)}
+  .summary-mini-val{font-size:13px;font-weight:500;color:var(--teal)}
+</style>
+
+<div class="app" id="app">
+  <div class="header">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M7 3l10 9-10 9"/><circle cx="6" cy="12" r="2"/><path d="M16 7v2M16 15v2"/></svg>
+      </div>
+      <div>
+        <div class="logo-text">BarberOne</div>
+        <div class="logo-sub">Pithampur</div>
+      </div>
+    </div>
+    <div class="header-right" id="header-right">Est. 2018</div>
+  </div>
+
+  <div class="steps" id="steps-bar">
+    <div class="step done" id="s1"><div class="step-dot">✓</div></div>
+    <div class="step-line" id="l1"></div>
+    <div class="step active" id="s2"><div class="step-dot">2</div><span>Barber</span></div>
+    <div class="step-line" id="l2"></div>
+    <div class="step" id="s3"><div class="step-dot">3</div><span>Services</span></div>
+    <div class="step-line" id="l3"></div>
+    <div class="step" id="s4"><div class="step-dot">4</div><span>Slot</span></div>
+    <div class="step-line" id="l4"></div>
+    <div class="step" id="s5"><div class="step-dot">5</div><span>Pay</span></div>
+  </div>
+
+  <div id="screen-barber" class="fade-in">
+    <div class="section">
+      <div class="section-title">Choose your barber</div>
+      <div class="section-sub">All barbers are trained professionals</div>
+      <div class="barber-grid" id="barber-grid"></div>
+    </div>
+    <div class="sticky-footer">
+      <button class="btn-primary" id="btn-barber" disabled onclick="goToServices()">Continue to Services</button>
+    </div>
+  </div>
+
+  <div id="screen-services" class="hidden fade-in">
+    <div class="section">
+      <div class="section-title" id="svc-title">Select Services</div>
+      <div class="section-sub" id="svc-sub">Choose one or more services</div>
+      <div class="services-list" id="services-list"></div>
+      <div class="price-panel" id="price-panel" style="display:none">
+        <div id="price-rows"></div>
+        <div class="price-divider"></div>
+        <div class="price-row">
+          <span class="price-total">Total</span>
+          <span class="price-total amount" id="total-price">₹0</span>
+        </div>
+        <div class="duration-note" id="dur-note">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Estimated duration: <strong id="dur-text">0 min</strong>
+        </div>
+      </div>
+    </div>
+    <div class="sticky-footer">
+      <button class="btn-primary" id="btn-services" disabled onclick="goToSlots()">Continue to Time Slot</button>
+      <button class="btn-secondary" onclick="goBack('barber')">Change barber</button>
+    </div>
+  </div>
+
+  <div id="screen-slots" class="hidden fade-in">
+    <div class="section">
+      <div class="section-title">Pick a time slot</div>
+      <div class="section-sub" id="slot-sub">Select date and available time</div>
+      <div class="date-strip" id="date-strip"></div>
+      <div id="slots-area"></div>
+      <div class="price-panel" style="margin-top:14px" id="slot-summary"></div>
+    </div>
+    <div class="sticky-footer">
+      <button class="btn-primary" id="btn-slot" disabled onclick="goToPayment()">Confirm Slot & Pay</button>
+      <button class="btn-secondary" onclick="goBack('services')">Edit services</button>
+    </div>
+  </div>
+
+  <div id="screen-payment" class="hidden fade-in">
+    <div class="section">
+      <div class="section-title">Payment</div>
+      <div class="section-sub">Secure payment powered by Razorpay</div>
+      <div class="price-panel" id="pay-summary"></div>
+      <div style="height:14px"></div>
+      <div class="payment-methods" id="payment-methods"></div>
+      <div id="pay-alert"></div>
+    </div>
+    <div class="sticky-footer">
+      <button class="btn-primary" id="btn-pay" onclick="processPayment()">Pay Now</button>
+      <button class="btn-secondary" onclick="goBack('slots')">Change slot</button>
+    </div>
+  </div>
+
+  <div id="screen-processing" class="hidden fade-in">
+    <div style="text-align:center;padding:60px 16px">
+      <div style="font-size:36px;margin-bottom:16px">⏳</div>
+      <div class="section-title" id="processing-title">Processing payment...</div>
+      <div class="section-sub" id="processing-sub">Please do not close this window</div>
+      <div style="height:24px"></div>
+      <div style="display:flex;justify-content:center;gap:6px" id="proc-dots">
+        <span class="pulse" style="animation-delay:0s"></span>
+        <span class="pulse" style="animation-delay:0.3s"></span>
+        <span class="pulse" style="animation-delay:0.6s"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-fail" class="hidden fade-in">
+    <div style="text-align:center;padding:60px 16px">
+      <div style="font-size:40px;margin-bottom:14px">❌</div>
+      <div class="section-title">Payment failed</div>
+      <div class="section-sub" style="margin:8px 0 24px">Your payment could not be processed. No amount was deducted.</div>
+    </div>
+    <div style="padding:0 16px">
+      <div class="alert alert-danger">Your bank may have declined the transaction. Please try a different payment method.</div>
+      <button class="btn-primary" onclick="goBack('payment')">Try again</button>
+      <button class="btn-secondary" onclick="goBack('slots')">Change slot</button>
+    </div>
+  </div>
+
+  <div id="screen-confirm" class="hidden fade-in">
+    <div class="confirm-hero">
+      <div class="confirm-icon">✓</div>
+      <div class="confirm-title">Booking confirmed!</div>
+      <div class="confirm-sub">Your booking is placed. Waiting for barber confirmation.</div>
+    </div>
+    <div class="booking-card">
+      <div class="booking-row"><span class="booking-label">Barber</span><span class="booking-value" id="c-barber"></span></div>
+      <div class="booking-row"><span class="booking-label">Services</span><span class="booking-value" id="c-services"></span></div>
+      <div class="booking-row"><span class="booking-label">Date & Time</span><span class="booking-value" id="c-slot"></span></div>
+      <div class="booking-row"><span class="booking-label">Duration</span><span class="booking-value" id="c-duration"></span></div>
+      <div class="booking-row"><span class="booking-label">Amount paid</span><span class="booking-value" id="c-amount"></span></div>
+      <div class="booking-row"><span class="booking-label">Status</span><span class="booking-value"><span class="status-badge status-pending" id="c-status"><span class="pulse"></span> Awaiting barber</span></span></div>
+    </div>
+    <div class="notify-box">
+      <strong>Barber notification sent</strong>
+      Your barber will confirm within 5 minutes. You'll receive an update here.
+    </div>
+    <div id="barber-response-area" style="padding:0 16px 16px"></div>
+  </div>
+</div>
+
+<script>
+const BARBERS=[
+  {id:1,name:'Ramesh Kumar',exp:'8 yrs exp',emoji:'👨',rating:4.8,reviews:214,specialties:['Fade','Beard styling','Hair color'],unavailableSlots:[1,3,6]},
+  {id:2,name:'Arjun Singh',exp:'5 yrs exp',emoji:'👨‍🦱',rating:4.6,reviews:178,specialties:['Classic cuts','Kids haircut','Head massage'],unavailableSlots:[0,4,7]},
+  {id:3,name:'Vikram Patel',exp:'12 yrs exp',emoji:'🧔',rating:4.9,reviews:312,specialties:['Premium grooming','Facial','Hair coloring'],unavailableSlots:[2,5]},
+];
+
+const SERVICES=[
+  {id:'hc',name:'Haircut',icon:'✂️',price:250,duration:30,desc:'Classic or modern cut'},
+  {id:'bt',name:'Beard Trim / Shave',icon:'🪒',price:150,duration:20,desc:'Shape & define'},
+  {id:'hw',name:'Hair Wash',icon:'🚿',price:80,duration:15,desc:'Shampoo + conditioner'},
+  {id:'hs',name:'Hair Styling',icon:'💆',price:200,duration:20,desc:'Blowdry & style'},
+  {id:'fc',name:'Facial',icon:'🧖',price:600,duration:45,desc:'Deep cleanse & glow'},
+  {id:'hm',name:'Head Massage',icon:'💆‍♂️',price:180,duration:25,desc:'Relaxing oil massage'},
+  {id:'hcol',name:'Hair Coloring',icon:'🎨',price:1000,duration:60,desc:'Full color application'},
+  {id:'db',name:'Detan / Bleach',icon:'✨',price:350,duration:30,desc:'Skin brightening'},
+  {id:'kh',name:'Kids Haircut',icon:'👦',price:150,duration:20,desc:'For kids under 12'},
+  {id:'pg',name:'Premium Grooming Package',icon:'👑',price:1800,duration:90,desc:'Full grooming experience'},
+];
+
+const PLATFORM_FEE=10;
+const DATES=['Today\nMar 29','Mon\nMar 30','Tue\nMar 31','Wed\nApr 1','Thu\nApr 2'];
+const BASE_SLOTS=['9:00 AM','10:00 AM','11:00 AM','12:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
+const PAY_OPTS=[
+  {id:'upi',icon:'📱',name:'UPI / QR Code',sub:'PhonePe, GPay, Paytm'},
+  {id:'card',icon:'💳',name:'Debit / Credit Card',sub:'Visa, Mastercard, RuPay'},
+  {id:'nb',icon:'🏦',name:'Net Banking',sub:'All major banks'},
+];
+
+let state={barber:null,services:new Set(),date:0,slot:null,payment:null,totalBase:0,totalDuration:0};
+
+function renderBarbers(){
+  const g=document.getElementById('barber-grid');
+  g.innerHTML=BARBERS.map(b=>`
+    <div class="barber-card" id="bc-${b.id}" onclick="selectBarber(${b.id})">
+      <div class="barber-avatar">${b.emoji}</div>
+      <div class="barber-info">
+        <div class="barber-name">${b.name}</div>
+        <div class="barber-exp">${b.exp}</div>
+        <div class="barber-rating">★ ${b.rating} <span>(${b.reviews} reviews)</span></div>
+        <div class="barber-tags">${b.specialties.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="barber-check hidden" id="bcheck-${b.id}">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+    </div>`).join('');
+}
+
+function selectBarber(id){
+  BARBERS.forEach(b=>{
+    document.getElementById('bc-'+b.id).classList.remove('selected');
+    document.getElementById('bcheck-'+b.id).classList.add('hidden');
+  });
+  state.barber=BARBERS.find(b=>b.id===id);
+  document.getElementById('bc-'+id).classList.add('selected');
+  document.getElementById('bcheck-'+id).classList.remove('hidden');
+  document.getElementById('btn-barber').disabled=false;
+}
+
+function goToServices(){
+  if(!state.barber)return;
+  showScreen('services');
+  updateSteps(3);
+  state.services=new Set();
+  document.getElementById('svc-title').textContent=`Services with ${state.barber.name.split(' ')[0]}`;
+  document.getElementById('svc-sub').textContent='Add one or more services';
+  renderServices();
+}
+
+function renderServices(){
+  const list=document.getElementById('services-list');
+  list.innerHTML=SERVICES.map(s=>`
+    <div class="service-item" id="si-${s.id}" onclick="toggleService('${s.id}')">
+      <div class="service-icon">${s.icon}</div>
+      <div class="service-info">
+        <div class="service-name">${s.name}</div>
+        <div class="service-meta">${s.desc} · ${s.duration} min</div>
+      </div>
+      <div class="service-price">₹${s.price.toLocaleString('en-IN')}</div>
+      <div class="service-check" id="sch-${s.id}"></div>
+    </div>`).join('');
+}
+
+function toggleService(id){
+  if(state.services.has(id)) state.services.delete(id);
+  else state.services.add(id);
+  const el=document.getElementById('si-'+id);
+  const ch=document.getElementById('sch-'+id);
+  if(state.services.has(id)){
+    el.classList.add('selected');
+    ch.innerHTML='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+    ch.style.background='var(--teal-mid)';ch.style.borderColor='var(--teal-mid)';
+  } else {
+    el.classList.remove('selected');
+    ch.innerHTML='';
+    ch.style.background='';ch.style.borderColor='';
+  }
+  updatePricePanel();
+}
+
+function updatePricePanel(){
+  const panel=document.getElementById('price-panel');
+  const rows=document.getElementById('price-rows');
+  const totalEl=document.getElementById('total-price');
+  const durEl=document.getElementById('dur-text');
+  const btn=document.getElementById('btn-services');
+
+  if(state.services.size===0){panel.style.display='none';btn.disabled=true;return;}
+  panel.style.display='block';btn.disabled=false;
+
+  let base=0,dur=0;
+  let html='';
+  state.services.forEach(id=>{
+    const s=SERVICES.find(x=>x.id===id);
+    base+=s.price;dur+=s.duration;
+    html+=`<div class="price-row service"><span>${s.name}</span><span>₹${s.price.toLocaleString('en-IN')}</span></div>`;
+  });
+  html+=`<div class="price-row fee"><span>Platform fee</span><span>₹${PLATFORM_FEE}</span></div>`;
+  rows.innerHTML=html;
+  state.totalBase=base;state.totalDuration=dur;
+  totalEl.textContent='₹'+(base+PLATFORM_FEE).toLocaleString('en-IN');
+  durEl.textContent=dur+' min';
+}
+
+function goToSlots(){
+  if(state.services.size===0)return;
+  showScreen('slots');
+  updateSteps(4);
+  renderDates();
+  renderSlots();
+  renderSlotSummary();
+}
+
+function renderDates(){
+  const strip=document.getElementById('date-strip');
+  strip.innerHTML=DATES.map((d,i)=>{
+    const parts=d.split('\n');
+    return `<div class="date-chip${i===state.date?' selected':''}" onclick="selectDate(${i})"><div class="d-day">${parts[0]}</div><div class="d-num">${parts[1].split(' ')[1]}</div></div>`;
+  }).join('');
+}
+
+function selectDate(i){
+  state.date=i;state.slot=null;
+  document.getElementById('btn-slot').disabled=true;
+  renderDates();renderSlots();
+}
+
+function renderSlots(){
+  const area=document.getElementById('slots-area');
+  const unavail=state.barber.unavailableSlots;
+  const durBlocks=Math.ceil(state.totalDuration/30);
+  let html='<div class="slots-grid">';
+  let hasAvail=false;
+  BASE_SLOTS.forEach((t,i)=>{
+    const isUnavail=unavail.includes(i)||(durBlocks>1&&unavail.includes(i+1));
+    if(!isUnavail)hasAvail=true;
+    html+=`<div class="slot${isUnavail?' unavailable':''}" id="slot-${i}" onclick="${isUnavail?'':'selectSlot('+i+')'}">${t}</div>`;
+  });
+  html+='</div>';
+  if(!hasAvail){
+    html='<div class="empty-slots">No available slots for selected services on this date.<br>Please select a different date or reduce services.</div>';
+  }
+  area.innerHTML=html;
+  if(state.slot!==null){
+    const el=document.getElementById('slot-'+state.slot);
+    if(el)el.classList.add('selected');
+  }
+}
+
+function selectSlot(i){
+  state.slot=i;
+  document.querySelectorAll('.slot').forEach(s=>s.classList.remove('selected'));
+  document.getElementById('slot-'+i).classList.add('selected');
+  document.getElementById('btn-slot').disabled=false;
+  renderSlotSummary();
+}
+
+function renderSlotSummary(){
+  const el=document.getElementById('slot-summary');
+  if(state.services.size===0){el.innerHTML='';return;}
+  const names=[...state.services].map(id=>SERVICES.find(x=>x.id===id).name).join(', ');
+  const total=state.totalBase+PLATFORM_FEE;
+  el.innerHTML=`
+    <div class="price-row"><span style="color:var(--ink3);font-size:12px">Services</span><span style="font-size:12px;color:var(--ink2)">${names}</span></div>
+    <div class="price-row"><span style="color:var(--ink3);font-size:12px">Duration</span><span style="font-size:12px">${state.totalDuration} min</span></div>
+    <div class="price-divider"></div>
+    <div class="price-row"><span class="price-total">Total payable</span><span class="price-total amount">₹${total.toLocaleString('en-IN')}</span></div>`;
+}
+
+function goToPayment(){
+  if(state.slot===null)return;
+  showScreen('payment');
+  updateSteps(5);
+  renderPaySummary();
+  renderPayMethods();
+}
+
+function renderPaySummary(){
+  const el=document.getElementById('pay-summary');
+  const names=[...state.services].map(id=>SERVICES.find(x=>x.id===id).name).join(', ');
+  const total=state.totalBase+PLATFORM_FEE;
+  let rows='';
+  state.services.forEach(id=>{
+    const s=SERVICES.find(x=>x.id===id);
+    rows+=`<div class="price-row service"><span>${s.name}</span><span>₹${s.price.toLocaleString('en-IN')}</span></div>`;
+  });
+  el.innerHTML=`${rows}
+    <div class="price-row fee"><span>Platform fee</span><span>₹${PLATFORM_FEE}</span></div>
+    <div class="price-divider"></div>
+    <div class="price-row"><span class="price-total">Total</span><span class="price-total amount">₹${total.toLocaleString('en-IN')}</span></div>`;
+  document.getElementById('btn-pay').textContent=`Pay ₹${total.toLocaleString('en-IN')}`;
+}
+
+function renderPayMethods(){
+  const c=document.getElementById('payment-methods');
+  c.innerHTML=PAY_OPTS.map(p=>`
+    <div class="pay-opt${state.payment===p.id?' selected':''}" id="po-${p.id}" onclick="selectPay('${p.id}')">
+      <div class="pay-icon">${p.icon}</div>
+      <div><div class="pay-name">${p.name}</div><div class="pay-sub">${p.sub}</div></div>
+      <div class="pay-radio" id="pr-${p.id}">${state.payment===p.id?'<div class="pay-radio-inner"></div>':''}</div>
+    </div>`).join('');
+}
+
+function selectPay(id){
+  state.payment=id;
+  renderPayMethods();
+  document.getElementById('pay-alert').innerHTML='';
+}
+
+let failMode=false;
+function processPayment(){
+  const alertEl=document.getElementById('pay-alert');
+  if(!state.payment){
+    alertEl.innerHTML='<div class="alert alert-warn">Please select a payment method to continue.</div>';
+    return;
+  }
+  showScreen('processing');
+  document.getElementById('processing-title').textContent='Processing payment...';
+  document.getElementById('processing-sub').textContent='Please do not close this window';
+
+  setTimeout(()=>{
+    if(!failMode){
+      failMode=true;
+      showConfirmation();
+    } else {
+      failMode=false;
+      showScreen('fail');
+    }
+  },2000);
+}
+
+function showConfirmation(){
+  showScreen('confirm');
+  const b=state.barber;
+  const names=[...state.services].map(id=>SERVICES.find(x=>x.id===id).name);
+  const dateStr=DATES[state.date].replace('\n',' ');
+  const slotStr=BASE_SLOTS[state.slot];
+  const total=state.totalBase+PLATFORM_FEE;
+
+  document.getElementById('c-barber').textContent=b.name;
+  document.getElementById('c-services').textContent=names.join(', ');
+  document.getElementById('c-slot').textContent=`${dateStr} at ${slotStr}`;
+  document.getElementById('c-duration').textContent=state.totalDuration+' min';
+  document.getElementById('c-amount').textContent='₹'+total.toLocaleString('en-IN')+' (paid)';
+
+  setTimeout(()=>{
+    document.getElementById('c-status').className='status-badge status-accepted';
+    document.getElementById('c-status').innerHTML='<span style="width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block"></span> Booking accepted';
+    document.getElementById('barber-response-area').innerHTML=`
+      <div class="alert alert-warn" style="margin:0">
+        <div><strong style="font-weight:500">${b.name} accepted your booking</strong><br>See you at ${slotStr}! Bring this confirmation screen.</div>
+      </div>`;
+  },4000);
+
+  document.getElementById('header-right').textContent='Booking #BRB2903';
+  updateSteps(6);
+}
+
+function showScreen(name){
+  ['barber','services','slots','payment','processing','fail','confirm'].forEach(s=>{
+    document.getElementById('screen-'+s).classList.add('hidden');
+    document.getElementById('screen-'+s).classList.remove('fade-in');
+  });
+  const el=document.getElementById('screen-'+name);
+  el.classList.remove('hidden');
+  setTimeout(()=>el.classList.add('fade-in'),10);
+}
+
+function goBack(to){
+  const map={barber:2,services:3,slots:4,payment:5};
+  updateSteps(map[to]);
+  showScreen(to);
+}
+
+function updateSteps(active){
+  for(let i=1;i<=5;i++){
+    const s=document.getElementById('s'+i);
+    if(!s)continue;
+    s.className='step';
+    const dot=s.querySelector('.step-dot');
+    if(i<active){s.classList.add('done');dot.textContent='✓';}
+    else if(i===active){s.classList.add('active');dot.textContent=i;}
+    else{dot.textContent=i;}
+  }
+  for(let i=1;i<=4;i++){
+    const l=document.getElementById('l'+i);
+    if(!l)continue;
+    l.className='step-line'+(i<active?' done':'');
+  }
+}
+
+renderBarbers();
+updateSteps(2);
+</script>
